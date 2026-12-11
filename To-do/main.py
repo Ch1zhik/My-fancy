@@ -1,7 +1,11 @@
-import tkinter as tk
+from tkinter import *
+from tkinter import ttk
 
-root = tk.Tk()
+root = Tk()
 root.title("To_do list")
-root.geometry("400x250")
+root.geometry("950x500")
+root.resizable(False, True)
 
-root.mainloop
+Add_b = ttk.Button(text="Click").pack()
+
+root.mainloop()
