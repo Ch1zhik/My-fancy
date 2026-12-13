@@ -1,14 +1,12 @@
 import tkinter as tk
 
-
 class RoundButton(tk.Canvas):
     _ALIASES = {"background": "bg", "foreground": "fg", "bd": "borderwidth"}
 
     def __init__(self, master=None, cnf=None, **kw):
-        # настройки кнопки (всё остальное уходит в Canvas)
         self._opts = {
             "text": "", "textvariable": None, "command": None,
-            "diameter": 0,  # 0 = подобрать по размеру текста
+            "diameter": 0,
             "bg": "#e0e0e0", "fg": "black",
             "activebackground": "#cccccc", "activeforeground": "black",
             "disabledforeground": "#8a8a8a",
@@ -84,7 +82,6 @@ class RoundButton(tk.Canvas):
         self._set_variable(None)
         super().destroy()
 
-    # ---------- внутренняя часть ----------
     def _set_variable(self, var):
         if self._trace:
             self._opts["textvariable"].trace_remove("write", self._trace)
@@ -160,30 +157,3 @@ class RoundButton(tk.Canvas):
 
     def _on_redraw(self, event):
         self._redraw()
-
-
-
-if __name__ == "__main__":
-    root = tk.Tk()
-    root.title("Круглая кнопка")
-    root.geometry("300x300")
-
-    count = tk.IntVar(value=0)
-
-    def click():
-        count.set(count.get() + 1)
-
-    tk.Label(root, textvariable=count, font=("Arial", 20)).pack(pady=10)
-
-    btn = RoundButton(root, text="Жми", command=click,
-                      diameter=100, bg="#4a90d9", fg="white",
-                      activebackground="#357abd", activeforeground="white",
-                      font=("Arial", 14, "bold"))
-    btn.pack(pady=10)
-
-    def toggle():
-        btn["state"] = "disabled" if btn["state"] == "normal" else "normal"
-
-    RoundButton(root, text="Вкл/Выкл", command=toggle).pack()
-
-    root.mainloop()
