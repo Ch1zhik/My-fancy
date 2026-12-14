@@ -1,5 +1,6 @@
 import tkinter as tk
 import json
+import os
 
 FILE = "data.json"
 
@@ -19,9 +20,49 @@ def save(tasks):
 def open_w():
     nw = tk.Tk()
     nw.title("Уточнения")
-    nw.geometry("280x220")
+    nw.geometry("300x220")
     nw.resizable(False, False)
     nw.configure(bg = color['4'])
+    for j in range(5):
+        nw.rowconfigure(j, weight=1)
+        nw.columnconfigure(j, weight=1)
+
+    day=tk.Button(
+        nw,
+        text="На сутки",
+        font=("arial", 11, "bold"),
+        bg=color['1'],
+        fg=color['5']
+    )
+    day.grid(row=3, column=1)
+
+    mon=tk.Button(
+        nw,
+        text="На месяц",
+        font=("arial", 11, "bold"),
+        bg=color['1'],
+        fg=color['5']
+    )
+    mon.grid(row=3, column=2)
+
+    year=tk.Button(
+        nw,
+        text="На год",
+        font=("arial", 11, "bold"),
+        bg=color['1'],
+        fg=color['5']
+    )
+    year.grid(row=3, column=3)
+
+    vopros = tk.Label(
+        nw,
+        text="На сколько?",
+        font=("arial night", 11, "bold"),
+        bg = color['4'],
+        fg = color['1']
+    )
+    vopros.grid(row=1, column=2, sticky="ew")
+
 
 def add_todo():
     a = add_ent.get()
