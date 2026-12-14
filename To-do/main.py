@@ -1,4 +1,36 @@
 import tkinter as tk
+import json
+
+FILE = "data.json"
+
+def load():
+    if not os.path.exists(FILE):
+        return []
+    try:
+        with open(FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, FileNotFoundError):
+        return []
+
+def save(tasks):
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, ensure_ascii=False, indent=4)
+
+def open_w():
+    nw = tk.Tk()
+    nw.title("Уточнения")
+    nw.geometry("280x220")
+    nw.resizable(False, False)
+    nw.configure(bg = color['4'])
+
+def add_todo():
+    a = add_ent.get()
+    if not a.strip():
+        return
+    else:
+        open_w()
+
+
 
 color = {
     '1': "#F2F2F2",
@@ -38,8 +70,10 @@ add_but = tk.Button(
     bg=color['5'],
     fg=color['1'],
     activebackground=color['3'],
-    activeforeground=color['5']
-).grid(row=1, column=2, sticky="e")
+    activeforeground=color['5'],
+    command=add_todo
+)
+add_but.grid(row=1, column=2, sticky="e")
 
 #Поле ввода
 add_ent = tk.Entry(
@@ -48,6 +82,7 @@ add_ent = tk.Entry(
     width=18,
     bg=color['4'],
     fg=color['5']
-).grid(row=1, column=2, sticky="w")
+)
+add_ent.grid(row=1, column=2, sticky="w")
 
 root.mainloop()
